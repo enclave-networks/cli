@@ -119,7 +119,7 @@ jobs:
       # Runs the executable from the archive this job uploads, so a file the archive leaves out, or
       # an executable bit it loses, fails here. On Windows bash is Git for Windows'
       # (https://docs.github.com/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsshell),
-      # which gives the script sh, unzip and cygpath.
+      # which gives the script sh and cygpath.
       - name: Smoke test
         run: sh .github/scripts/smoke-test.sh "$ARCHIVE" "$VERSION"
 
