@@ -21,11 +21,13 @@ trap 'rm -rf "$work"' EXIT
 mkdir "$work/unpacked" "$work/home"
 
 # The zip is the Windows build (ci.yml, the Package steps). There this runs in Git for Windows'
-# sh, and every Git for Windows install but MinGit includes unzip (git-for-windows/build-extra,
-# make-file-list.sh, commit 1f042be).
+# sh, and not every Git for Windows release includes unzip
+# (https://github.com/actions/runner-images/issues/15504). Windows' own tar reads zip files; it is
+# named by its full path because Git's tar, which does not, comes first on PATH. cygpath -S prints
+# System32.
 case "$archive" in
   *.zip)
-    unzip -q "$archive" -d "$work/unpacked"
+    "$(cygpath -S)/tar.exe" -xf "$archive" -C "$work/unpacked"
     exe=$work/unpacked/enclave-cli.exe
     ;;
   *.tar.gz)
